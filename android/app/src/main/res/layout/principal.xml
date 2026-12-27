@@ -1,0 +1,28 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ClipPuente" android:textColor="@color/tinta" android:textSize="26sp" android:textStyle="bold" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/tarjeta" android:orientation="vertical" android:padding="20dp">
+            <TextView android:id="@+id/estado" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:id="@+id/detalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/gris" android:textSize="15sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/sinVinculo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical">
+            <Button android:id="@+id/escanear" style="@style/Lleno" android:text="Escanear código del PC" />
+            <Button android:id="@+id/pegar" style="@style/Borde" android:text="Escribir el código" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/conVinculo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="vertical">
+            <Button android:id="@+id/enviar" style="@style/Lleno" android:text="Enviar lo copiado al PC" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:background="@drawable/tarjeta" android:orientation="vertical" android:padding="20dp">
+                <Switch android:id="@+id/alAbrir" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="Enviar automáticamente al abrir la app" android:textColor="@color/tinta" android:textSize="16sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Más rápido, sin abrir la app" android:textColor="@color/tinta" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingMultiplier="1.15" android:text="• Selecciona un texto y elige «Enviar al PC» en el menú.\n• En una foto o enlace, toca Compartir y elige «Enviar al PC».\n• Copia algo y toca el botón «Enviar al PC» de los ajustes rápidos." android:textColor="@color/gris" android:textSize="15sp" />
+                <Button android:id="@+id/anadirBoton" style="@style/Borde" android:text="Añadir botón a ajustes rápidos" />
+            </LinearLayout>
+            <Button android:id="@+id/bateria" style="@style/Borde" android:text="Evitar que Android la cierre" />
+            <Button android:id="@+id/desvincular" style="@style/Borde" android:text="Desvincular este PC" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

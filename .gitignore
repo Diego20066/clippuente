@@ -1,0 +1,9 @@
+bin/
+obj/
+build/
+.gradle/
+local.properties
+salida/
+# Clave con la que se firma la app: nunca se publica
+firma.jks
+firma.properties

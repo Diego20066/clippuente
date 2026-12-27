@@ -1,0 +1,9 @@
+<resources>
+    <color name="fondo">#10141C</color>
+    <color name="tarjeta">#1A202C</color>
+    <color name="tinta">#EDF0F6</color>
+    <color name="gris">#A3ACBF</color>
+    <color name="borde">#3A4356</color>
+    <color name="bien">#5BD08A</color>
+    <color name="enlace">#8FAEFF</color>
+</resources>

@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+def firma = new Properties()
+def archivoFirma = rootProject.file('firma.properties')
+if (archivoFirma.exists()) archivoFirma.withInputStream { firma.load(it) }
+
+android {
+    namespace 'ec.clippuente'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ec.clippuente'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        if (archivoFirma.exists()) propia {
+            storeFile rootProject.file(firma.archivo)
+            storePassword firma.clave
+            keyAlias firma.alias
+            keyPassword firma.clave
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (archivoFirma.exists()) signingConfig signingConfigs.propia
+        }
+    }
+    compileOptions { sourceCompatibility 17; targetCompatibility 17 }
+}
+
+dependencies {
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    implementation 'androidx.core:core:1.13.1'
+}

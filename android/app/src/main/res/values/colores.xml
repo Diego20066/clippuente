@@ -1,0 +1,10 @@
+<resources>
+    <color name="marca">#2554D6</color>
+    <color name="fondo">#F6F7FA</color>
+    <color name="tarjeta">#FFFFFF</color>
+    <color name="tinta">#181E2A</color>
+    <color name="gris">#5C6578</color>
+    <color name="borde">#CBD1DD</color>
+    <color name="bien">#15803D</color>
+    <color name="enlace">#2554D6</color>
+</resources>
