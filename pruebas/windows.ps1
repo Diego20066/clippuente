@@ -77,7 +77,8 @@ $llego = Recibir 'tmp-prueba/r1.png' { [Windows.Forms.Clipboard]::SetImage($b) }
 Comprobar 'captura de pantalla al teléfono' ($llego -and (EsLaImagen 'tmp-prueba/r1.png'))
 $llego = Recibir 'tmp-prueba/r2.png' {
     $verde = [Drawing.Bitmap]::new(300, 200); [Drawing.Graphics]::FromImage($verde).Clear([Drawing.Color]::Green); $verde.Save("$PWD/tmp-prueba/v.png")
-    Set-Clipboard -Path "$PWD/tmp-prueba/v.png" }
+    $lista = [Collections.Specialized.StringCollection]::new(); $null = $lista.Add("$PWD\tmp-prueba\v.png")
+    [Windows.Forms.Clipboard]::SetFileDropList($lista) }
 Comprobar 'archivo de imagen copiado en el Explorador al teléfono' ($llego -and (Get-FileHash tmp-prueba/r2.png).Hash -eq (Get-FileHash tmp-prueba/v.png).Hash)
 
 $llego = Recibir 'tmp-prueba/r3.txt' {

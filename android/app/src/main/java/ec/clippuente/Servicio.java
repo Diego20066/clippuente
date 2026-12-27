@@ -226,8 +226,10 @@ public final class Servicio extends Service {
             avisar(this, "Copiado en " + nombre);
         } else if (m.tipo == Canal.TEXTO || m.tipo == Canal.IMAGEN) {
             try {
-                new Ajustes(this).yaVisto(enAndroid(m)); // para no devolverlo al abrir la app
                 Portapapeles.escribir(this, m);
+                // Se anota después de escribir: al revés, si la app se abre justo en medio, lo que
+                // había antes en el portapapeles parecería nuevo y pisaría lo del PC.
+                new Ajustes(this).yaVisto(enAndroid(m));
             } catch (Exception e) {
                 Log.w("ClipPuente", "No se pudo copiar lo recibido", e);
             }

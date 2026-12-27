@@ -192,12 +192,13 @@ def _():
     tam = (CAPTURAS / 'foto.png').stat().st_size
     m = servidor.marca()
     sh(f'am start -a android.intent.action.SEND -t image/png -d {uri} --eu android.intent.extra.STREAM {uri} --grant-read-uri-permission -n {APP}/.Enviar')
-    exigir(servidor.espera(f'-> Imagen {tam} ', 20, m), 'no llegó la foto completa')
-    time.sleep(3 * LENTO)  # el servidor la devuelve y queda en el portapapeles del teléfono
+    exigir(servidor.espera(f'-> Imagen {tam}', 20, m), 'no llegó la foto completa')
+    exigir(not servidor.espera('-> Texto', 3, m), 'reenvió el texto antiguo al volver a la app')
+    time.sleep(LENTO)  # el servidor la devuelve y queda en el portapapeles del teléfono
     m = servidor.marca()
     abrir()
     tocar('Enviar lo copiado al PC')
-    exigir(servidor.espera(f'-> Imagen {tam} ', 20, m), 'la imagen no quedó en el portapapeles')
+    exigir(servidor.espera(f'-> Imagen {tam}', 20, m), 'la imagen no quedó en el portapapeles')
 
 
 @paso('botón de ajustes rápidos')
@@ -243,7 +244,9 @@ def _():
     tocar('Desvincular este PC')
     tocar('text="Desvincular"', 'text="DESVINCULAR"')
     exigir(buscar('Vincula tu PC'), 'sigue vinculada')
-    exigir(APP not in sh('dumpsys activity services ec.clippuente | grep ServiceRecord'), 'el servicio sigue activo')
+    fin = time.time() + 8 * LENTO
+    while '/.Servicio' in sh(f'dumpsys activity services {APP} | grep ServiceRecord'):
+        exigir(time.time() < fin, 'el servicio sigue activo')
 
 
 @paso('sin cierres inesperados')
