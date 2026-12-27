@@ -232,7 +232,8 @@ sealed class Ventana : Form
     {
         var exe = Environment.ProcessPath!;
         // Solo este programa y solo desde la red local. Windows pide permiso de administrador.
-        var orden = $"advfirewall firewall delete rule name=\"ClipPuente\" & netsh advfirewall firewall add rule name=\"ClipPuente\" dir=in action=allow program=\"{exe}\" remoteip=localsubnet profile=any";
+        // Antes se quitan las reglas de este programa: si se pulsó «Cancelar» en el aviso de Windows, quedó una que lo bloquea.
+        var orden = $"advfirewall firewall delete rule name=all program=\"{exe}\" & netsh advfirewall firewall add rule name=\"ClipPuente\" dir=in action=allow program=\"{exe}\" remoteip=localsubnet profile=any";
         try
         {
             using var p = Process.Start(new ProcessStartInfo("cmd.exe", $"/c \"netsh {orden}\"") { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden });
